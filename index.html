@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المساعدين</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="overlay" id="dimOverlay"></div>
+
+        <aside class="sidebar" id="sideNav">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg>
+                </div>
+                <h2 data-i18n="portal_title">بوابة المساعدين</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="nav-item active" data-target="home">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <span data-i18n="nav_home">الرئيسية</span>
+                </li>
+                <li class="nav-item" data-target="before-lecture">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                    <span data-i18n="nav_before">قبل المحاضرة</span>
+                </li>
+                <li class="nav-item" data-target="during-lecture">
+                    <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    <span data-i18n="nav_during">أثناء المحاضرة</span>
+                </li>
+                <li class="nav-item" data-target="after-lecture">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <span data-i18n="nav_after">بعد المحاضرة</span>
+                </li>
+                <li class="nav-item" data-target="faq">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+                    <span data-i18n="nav_faq">الأسئلة المتكررة</span>
+                </li>
+                <li class="nav-item" data-target="scenarios">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    <span data-i18n="nav_scenarios">الحالات الشائعة</span>
+                </li>
+                <li class="nav-item" data-target="zoom-guide">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z M9 7h6.5v2.5L11 14.5h4.5V17H9v-2.5L13.5 9.5H9V7z"/>
+                    </svg>
+                    <span data-i18n="nav_zoom">دليل Zoom</span>
+                </li>
+                <li class="nav-item" data-target="tutorial-videos">
+                    <svg viewBox="0 0 24 24"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    <span data-i18n="nav_videos">الفيديوهات التوضيحية</span>
+                </li>
+                <li class="nav-item" data-target="templates">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                    <span data-i18n="nav_templates">النماذج الجاهزة</span>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar">
+                <button class="icon-btn menu-toggle" id="mobMenuBtn">
+                    <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchField" data-i18n-placeholder="search_placeholder" placeholder="أبحث عن Host, تسجيل, Excel...">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-btn" id="btnLangSwitch" title="تغيير اللغة / Change Language">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+                        </svg>
+                    </button>
+
+                    <button class="icon-btn" id="btnThemeSwitch" title="تبديل الوضع الليلي">
+                        <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06z"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="pages-container">
+                
+                <div id="home" class="page-view active">
+                    <div class="page-header">
+                        <h1 data-i18n="home_title">بوابة المساعدين</h1>
+                        <p data-i18n="home_desc">كل ما يحتاجه المساعد قبل وأثناء وبعد المحاضرة في مكان واحد.</p>
+                        <ul data-i18n="home_quote">"والله في عون العبد ما كان العبد في عون أخيه"</ul>
+                    </div>
+
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></div>
+                            <h3 class="card-title" data-i18n="nav_before">قبل المحاضرة</h3>
+                            <p class="card-desc" data-i18n="card_before_desc">تجهيز إعلان المحاضرة، إرسال التذكيرات للطلاب والدكتور، والإعدادات المسبقة.</p>
+                            <button class="card-btn" onclick="uiManager.goTo('before-lecture')" data-i18n="open_section">فتح القسم</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+                            <h3 class="card-title" data-i18n="nav_during">أثناء المحاضرة</h3>
+                            <p class="card-desc" data-i18n="card_during_desc">إدارة القاعة، منح الصلاحيات،التحكم بالمايكروفونات.</p>
+                            <button class="card-btn" onclick="uiManager.goTo('during-lecture')" data-i18n="open_section">فتح القسم</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                            <h3 class="card-title" data-i18n="nav_after">بعد المحاضرة</h3>
+                            <p class="card-desc" data-i18n="card_after_desc">سحب ملف الحضور (Excel)، رفع التقارير، والتعامل مع أعذار الطلاب، رفع تسجيلات المحاضرة.</p>
+                            <button class="card-btn" onclick="uiManager.goTo('after-lecture')" data-i18n="open_section">فتح القسم</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+                            <h3 class="card-title" data-i18n="nav_scenarios">الحالات الشائعة</h3>
+                            <p class="card-desc" data-i18n="card_scenarios_desc">ماذا تفعل إذا واجهتك مشكلة تقنية أو طارئة أثناء إدارة المحاضرة.</p>
+                            <button class="card-btn" onclick="uiManager.goTo('scenarios')" data-i18n="open_section">فتح القسم</button>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                            <h3 class="card-title" data-i18n="nav_videos">فيديوهات توضيحية</h3>
+                            <p class="card-desc" data-i18n="card_videos_desc">شروحات توضيحية لآلية استلام الهوست، والتحكم بالكاميرات والمايكروفونات للطلاب من مختلف الأجهزة، بالإضافة إلى شرح طريقة التحضير باستخدام الذكاء الاصطناعي.</p>
+                            <button class="card-btn" onclick="uiManager.goTo('tutorial-videos')" data-i18n="open_section">فتح القسم</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="before-lecture" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="before_page_title">قبل المحاضرة 📅</h1>
+                        <p data-i18n="before_page_desc">قائمة المهام التي يجب إنجازها قبل بدء المحاضرة.</p>
+                    </div>
+                    <div class="cards-grid searchable-container">
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="reminders_title">إرسال التذكيرات</h3>
+                            <ul style="list-style: disc; margin-right: 20px; color: var(--text-muted);">
+                                <li>رسالة الإعلان: قبل المحاضرة بـ 24 ساعة.</li>
+                                <li>ملصق التذكير الأول: صباح يوم المحاضرة.</li>
+                                <li>ملصق التذكير الثاني: قبل المحاضرة بـ ساعة واحدة.</li>
+                                <li>ملصق التذكير الثالث: قبل المحاضرة بـ نصف ساعة.</li>
+                                <li>ملصق التذكير الرابع: عند بدء وقت المحاضرة.</li>
+                            </ul>
+                            <div class="note-box">
+                                تأكد من إرسال التذكير على مجموعة الواتساب الرسمية للطلاب والبوابة الإلكتروني الخاصة بالجامعة.
+                            </div>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="zoom_link_title">رابط Zoom</h3>
+                            <p class="card-desc">هل يجب إنشاء رابط Zoom جديد؟</p>
+                            <p style="color: var(--text-muted);">لا، استخدم الرابط الثابت المخصص للمادة والذي تم تزويدك به من قبل الإدارة.</p>
+                            <div class="alert-box">
+                                ممنوع مشاركة الرابط مع أي شخص خارج الدفعة.
+                            </div>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="talk_title">التحدث وعرض المادة</h3>
+                            <p class="card-desc">هل يطلب من المساعد التحدث؟</p>
+                            <p style="color: var(--text-muted);">دورك الأساسي هو الإدارة التقنية، التحدث يكون فقط للترحيب بالدكتور أو تنبيه الطلاب لأمر تقني.</p>
+                            <div class="note-box">
+                                المادة العلمية (Presentation) يعرضها الدكتور من جهازه، إلا إذا طلب منك الدكتور مسبقاً عرضها نيابة عنه.
+                            </div>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="prep_title">التجهيز الشخصي</h3>
+                            <ul style="list-style: disc; margin-right: 20px; color: var(--text-muted);">
+                                <li>التواجد في القاعة قبل خمس دقائق من الوقت الرسمي.</li>
+                                <li>التأكد من استقرار شبكة الإنترنت لديك.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="during-lecture" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="during_page_title">أثناء المحاضرة 🎥</h1>
+                        <p data-i18n="during_page_desc">الخطوات التنفيذية لضمان سير المحاضرة بسلاسة واحترافية.</p>
+                    </div>
+                    <div class="cards-grid searchable-container">
+                        <div class="card searchable">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                            <h3 class="card-title" data-i18n="host_auth_title">استلام ومنح الصلاحيات</h3>
+                            <ul style="list-style: disc; margin-right: 20px; color: var(--text-muted);">
+                                <li>تأكد أنك تمتلك صلاحية <strong>Host</strong> بمجرد دخولك القاعة.</li>
+                                <li>عند دخول الدكتور، قم بالبحث عن اسمه فوراً وامنحه صلاحية <strong>Co-Host</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="card searchable">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+                            <h3 class="card-title" data-i18n="mic_cam_title">إغلاق الكاميرات والمايك</h3>
+                            <ul style="list-style: disc; margin-right: 20px; color: var(--text-muted);">
+                                <li>اضغط على <strong>Host tools</strong> وتأكد من إزالة علامة الصح عن خيار <strong>"Unmute + Start video"</strong>.</li>
+                                <li>أغلق كاميرا أي طالب يفتحها بالخطأ فوراً من قائمة المشاركين.</li>
+                            </ul>
+                        </div>
+                        <div class="card searchable">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+                            <h3 class="card-title" data-i18n="record_title">التحكم بالتسجيل</h3>
+                            <ul style="list-style: disc; margin-right: 20px; color: var(--text-muted);">
+                                <li>تنبيه: رابط المحاضرة مُفعّل تلقائيًا لبدء التسجيل مع بداية وقت المحاضرة، لذا يُرجى عدم إيقاف التسجيل أو إيقافه يدويًا أثناء المحاضرة.</li>
+                            </ul>
+                            <div class="alert-box">تأكد دائماً من ظهور أيقونة التسجيل الحمراء أعلى الشاشة.</div>
+                        </div>
+                        <div class="card searchable">
+                            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+                            <h3 class="card-title" data-i18n="end_5min_title">قبل نهاية المحاضرة بـ 5 دقائق</h3>
+                            <p class="card-desc">تأكد من أن صلاحية الهوست لا تزال معك.</p>
+                            <div class="note-box">اكتب في الشات: "تذكير: تبقى 5 دقائق على نهاية الوقت، وأن الغرفة ستغلق تلقائيًا عند الدقيقة (59) من قبل وحدة الغرف الصوتية".</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="after-lecture" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="after_page_title">بعد المحاضرة 📄</h1>
+                        <p data-i18n="after_page_desc">الإجراءات الإدارية وتوثيق البيانات.</p>
+                    </div>
+                    <div class="cards-grid searchable-container">
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="excel_title">استخراج ملف الحضور (Excel)</h3>
+                            <li><strong>ملاحظات:</strong></li>
+                            <ul>·توجد قناة في تيليجرام تُرفع فيها ملفات الحضور بصيغة Excel</ul>
+                            <p class="card-desc">يتم الاعتماد على ملف الحضور في تعبئة التقرير</p>
+                            <a href="https://t.me/+c8zBc__w1xg5NDM0" target="_blank" class="card-btn">الإنضمام لقناة التيلقرام</a>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="reports_title">رفع التقارير</h3>
+                            <p class="card-desc">قم بتعبئة نموذج التقرير الخاص بالمقرر، وارفق ملف الغياب والحضور.</p>
+                            <div class="alert-box">يجب رفع التقرير خلال 24 ساعة كحد أقصى من انتهاء المحاضرة للأمين.</div>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="upload_records_title">رفع التسجيلات</h3>
+                            <p class="card-desc">في وصف مجموعة المقرر ستجد روابط التسجيلات المرئية والصوتية الخاصة بالقسم.</p>
+                            <p class="card-desc">انسخ رابط التسجيل المطلوب، ثم أرفقه في نموذج التسجيلات، وأرفقه في مجموعة المقرر .</p>
+                            <div class="alert-box">
+                                <li> يظهر كود المقرر في بداية عنوان التسجيل، والرقم الموجود في البداية يمثل رقم المحاضرة.</li>
+                                <li> في حال عدم العثور على رابط التسجيل، أبلغ أمين القسم ليتم رفع طلب التسجيل ضمن قائمة النواقص.</li>
+                             </div>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title" data-i18n="excuses_title">إدارة الأعذار</h3>
+                            <p class="card-desc">أي طالب يقدم عذراً أثناء المحاضرة (مشكلة تقنية، انقطاع كهرباء)، قم بتسجيله في قسم "الملاحظات" داخل التقرير ليتم مراجعته.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="faq" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="faq_page_title">الأسئلة المتكررة ❓</h1>
+                        <p data-i18n="faq_page_desc">إجابات سريعة للأسئلة الأكثر شيوعاً بين المساعدين.</p>
+                    </div>
+                    
+                    <div class="accordion searchable-container">
+                        <div class="accordion-item searchable">
+                            <button class="accordion-header">
+                                هل يمكنني مغادرة الاجتماع قبل الدكتور؟
+                                <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    يُمنع تماماً مغادرة الاجتماع قبل خروج الدكتور وإغلاق القاعة للجميع (End Meeting for All). المساعد هو أول من يدخل وآخر من يخرج.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item searchable">
+                            <button class="accordion-header">
+                                ماذا أفعل إذا انقطع الإنترنت لدي وأنا Host؟
+                                <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    نظام Zoom سيقوم بنقل صلاحية الـ Host تلقائياً للدكتور (لأنه Co-Host). حاول العودة سريعاً للقاعة واطلب من الغرف الصوتية إرجاع الصلاحية لك عبر المجموعة المخصصة للمشكلات.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item searchable">
+                            <button class="accordion-header">
+                                كيف أتعامل مع طالب يكتب تعليقات غير لائقة؟
+                                <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    قم بإزالة الطالب من القاعة فوراً (Remove) من قائمة المشاركين، والتقط صورة شاشة (Screenshot) للمحادثة، وارفقها في التقرير مع اسم الطالب للإدارة.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scenarios" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="scenarios_page_title">ماذا أفعل إذا... 📌</h1>
+                        <p data-i18n="scenarios_page_desc">دليل الاستجابة السريعة للمواقف الطارئة.</p>
+                    </div>
+                    <div class="cards-grid searchable-container">
+                        <div class="card searchable">
+                            <h3 class="card-title">طالب فتح الكاميرا بالخطأ</h3>
+                            <p class="card-desc">اذهب لقائمة Participants، ابحث عن رمز الكاميرا المفعلة واضغط "Stop Video".</p>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title">الدكتور لم يدخل الاجتماع</h3>
+                            <p class="card-desc">انتظر 10 دقائق، أرسل رسالة تذكير لطيفة للدكتور على الواتساب. إذا لم يرد بعد 20 دقيقة، بلغ الإدارة واطلب من الطلاب الانتظار.</p>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title">مشكلة في مشاركة العرض</h3>
+                            <p class="card-desc">تأكد أنك منحت الدكتور صلاحية Co-Host أو تأكد من إعدادات المشاركة: Security > Allow Participants to Share Screen.</p>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title">مشكلة في المايك (صدى صوت)</h3>
+                            <p class="card-desc">يحدث ذلك غالباً لوجود أكثر من جهاز مفتوح في نفس المكان، اطلب من الجميع الميوت (Mute All) باستثناء الدكتور.</p>
+                        </div>
+                        <div class="card searchable">
+                            <h3 class="card-title">لم يظهر ملف Excel لتقرير الحضور</h3>
+                            <p class="card-desc">بلغ أمين القسم، ثم يقوم برفع طلب الملف ضمن النواقص في المجموعة المخصصة لذلك من قِبل وحدة الغرف الصوتية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="zoom-guide" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="zoom_page_title">دليل أزرار Zoom 📚</h1>
+                        <p data-i18n="zoom_page_desc">شرح مختصر لوظائف الواجهة.</p>
+                    </div>
+                    
+                    <div class="cards-grid searchable-container">
+                        <div class="card searchable">
+                            <div class="zoom-key" style="color: #ef4444;">
+                              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                              <span style="color: #ef4444;"><strong>Host</strong></span>
+                        </div>
+                        <p class="card-desc">لاستلام صلاحية <strong>الهوست</strong> أدخل الرمز الموحد: <strong>147369</strong>.</p>
+                        <div class="note-box">الفرق بين Host وCo-Host:
+                    <br>
+<ul><strong>Host:</strong> يمتلك كامل صلاحيات إدارة الاجتماع، مثل التحكم بالمايكات والكاميرات، إدارة الشات، التسجيل، وإنهاء الاجتماع.</ul>
+<br>
+<ul><strong>Co-Host:</strong> يساعد في إدارة الاجتماع، ويملك معظم صلاحيات الهوست، لكنه لا يستطيع تغيير إعدادات الاجتماع الأساسية أو إنهاءه بالكامل.</ul>
+</div>
+                        </div>
+                    
+                        <div class="card searchable">
+                            <div class="zoom-key">
+                                <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                                <span>Mute / Unmute</span>
+                            </div>
+                            <p class="card-desc">لفتح وإغلاق المايكروفون الخاص بك. استخدم السهم بجانبه لتغيير إعدادات السماعات والمايك.</p>
+                        </div>
+
+                        <div class="card searchable">
+                            <div class="zoom-key">
+                                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                <span>Participants</span>
+                            </div>
+                            <p class="card-desc">لفتح قائمة المشاركين. من هنا يمكنك استخدام أزرار <strong>Mute All</strong> والبحث عن أسماء الطلاب والدكتور.</p>
+                        </div>
+
+                        <div class="card searchable">
+                            <div class="zoom-key">
+                                <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                                <span>Start Share</span>
+                            </div>
+                            <p class="card-desc">لبدء مشاركة الشاشة <br> <strong>Screen sharing</strong> لمشاركة الشاشة بالكامل </p>
+                        </div>
+
+                        <div class="card searchable">
+                            <div class="zoom-key" style="color: #ef4444;">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>
+                                <span style="color: #ef4444;">End Meeting</span>
+                            </div>
+                            <p class="card-desc">الزر الأحمر الزاوية لإنهاء القاعة. اختر دائماً <strong>End Meeting for All</strong> لإخراج الجميع وإغلاق القاعة رسمياً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tutorial-videos" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="videos_page_title">الفيديوهات التوضيحية 🎥</h1>
+                        <p data-i18n="videos_page_desc">شروحات مرئية لحل المشاكل التقنية مقسمة حسب نوع الجهاز.</p>
+                    </div>
+                    
+                <div class="accordion searchable-container">
+    <!-- شروحات أجهزة Apple -->
+    <div class="accordion-item searchable">
+        <button class="accordion-header">
+            شروحات أجهزة Apple
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <div class="card" style="margin-top: 15px;">
+                    <h3 class="card-title">طريقة أخذ الـHost وإغلاق المايك والكاميرا للطلاب</h3>
+                    <p class="card-desc">شرح خطوة بخطوة لكيفية الانضمام في الآيفون.</p>
+                    <button class="card-btn open-video-modal" data-video="video/ايفون.mp4">شاهد الفيديو</button>
+                    
+                    <p class="card-desc">شرح خطوة بخطوة لكيفية الانضمام في الآيباد.</p>
+                    <button class="card-btn open-video-modal" data-video="video/ايباد.mp4">شاهد الفيديو</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شروحات أجهزة Android -->
+    <div class="accordion-item searchable">
+        <button class="accordion-header">
+            شروحات أجهزة Android
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <div class="card" style="margin-top: 15px;">
+                    <h3 class="card-title">طريقة أخذ الـHost وإغلاق المايك والكاميرا للطلاب</h3>
+                    <p class="card-desc">شرح خطوة بخطوة لكيفية الانضمام في الجوال.</p>
+                    <button class="card-btn open-video-modal" data-video="video/جوال.mp4">شاهد الفيديو</button>
+                    
+                    <p class="card-desc">شرح خطوة بخطوة لكيفية الانضمام في التابلت.</p>
+                    <button class="card-btn open-video-modal" data-video="video/تابلت.mp4">شاهد الفيديو</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شروحات اللابتوب (Windows) -->
+    <div class="accordion-item searchable">
+        <button class="accordion-header">
+            شروحات اللابتوب (Windows)
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <div class="card" style="margin-top: 15px;">
+                    <h3 class="card-title">طريقة أخذ الـHost وإغلاق المايك والكاميرا للطلاب</h3>
+                    <p class="card-desc">شرح خطوة بخطوة لكيفية الانضمام من جهاز الكمبيوتر.</p>
+                    <button class="card-btn open-video-modal" data-video="video/لابتوب.mp4">شاهد الفيديو</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شروح التحضير بالذكاء الاصطناعي -->
+    <div class="accordion-item searchable">
+        <button class="accordion-header">
+            شروح لطريقة التحضير بإستخدام الذكاء الاصطناعي
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <div class="card" style="margin-top: 15px;">
+                    <p class="card-desc"><strong>ملف الكود المستخدم في الشرح</strong></p>
+                    <a href="https://drive.google.com/uc?export=download&id=1Ry-OUg_gLHtKJjv931es1dcL2YW9od3x" class="card-btn" download> تنزيل الملف</a>
+                    
+                    <p class="card-desc"><strong>شرح توضيحي خطوة بخطوة لكيفية التحضير</strong></p>
+                    <button class="card-btn open-video-modal" data-video="video/شرح التحضير.mp4">شاهد الفيديو</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+                <div id="templates" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="templates_page_title">النماذج الجاهزة 📝</h1>
+                        <p data-i18n="templates_page_desc">انسخ النماذج بضغطة زر.</p>
+                    </div>
+                    
+                    <div class="cards-grid searchable-container">
+                        
+                        <div class="card searchable">
+                            <h3 class="card-title">إعلان المحاضرة</h3>
+                            <div id="msgBlock1" style="white-space: pre-wrap; background: var(--bg-hover); padding: 12px; border-radius: 8px; margin-bottom: 16px; color: var(--text-main); font-size: 0.95rem; border: 1px dashed var(--border-color);">*            *`📢 إعـــــــــلان` 📢*
+
+*🔸 محاضرات يوم:*
+
+*🔹 القسم* : 
+*🔸 المرحلة* : 
+*🔹 المادة* : 
+*🔸 `كود المادة:`*
+*🔸الدكتور* : 
+*🔹الوقت* : 
+*🔸 القاعة* : 
+*🔹 مدة المحاضرة* :  
+
+*الرابط* 🔗
+
+
+🔒 : Meeting ID : 
+Passcode :
+</div>
+                            <button class="card-btn" onclick="copyBoxData(this, 'msgBlock1')">
+                                <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: currentColor; margin-left: 5px;"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                <span data-i18n="copy_text">نسخ النص</span>
+                            </button>
+                        </div>
+
+                        <div class="card searchable">
+                            <h3 class="card-title">تقرير المحاضرة المعتاد</h3>
+                            <div id="msgBlock2" style="white-space: pre-wrap; background: var(--bg-hover); padding: 12px; border-radius: 8px; margin-bottom: 16px; color: var(--text-main); font-size: 0.95rem; border: 1px dashed var(--border-color);">*📄تقرير محاضرة :* 
+*♦️المرحلة:*
+*♦️القسم:*
+*♦️أمين القسم :*
+*♦️اسم المادة :*
+*♦️كود المادة :*
+*♦️مساعد المادة :*
+___________
+*▫️اليوم:* 
+*▫️التاريخ :*
+*▫️ الدكتور :*
+ *رقم المحاضرة:*
+*▫️موعد المحاضرة:*
+*▪️القاعة:*
+___________
+▪️ *حالة المحاضره (هل تمت أو لا):*
+▫️ *حضر الدكتور في(وقته، تأخر):* 
+▪️ *النت (ضعيف،ممتاز،جيد):* 
+▫️ *عرض المادة (تم،لا):*
+
+*ملاحظات:*
+
+ ___________
+*ملاحظات الغياب:*
+ *▫️ العدد الكلي :*
+*▪️عدد الحضور :*
+ *▪️عدد الغياب  :* 
+⏲️ *تصنيف الغياب*⏲
+1️⃣ *الغياب بدون عذر* : 
+
+
+2️⃣ *الغائب بعذر* : 
+
+
+3️⃣ *الحاضرين أقل من الوقت* : 
+
+
+*والله ولي التوفيق* 
+</div>
+                            <button class="card-btn" onclick="copyBoxData(this, 'msgBlock2')">
+                                <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: currentColor; margin-left: 5px;"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                <span data-i18n="copy_text">نسخ النص</span>
+                            </button>
+                        </div>
+
+                        <div class="card searchable">
+                              <h3 class="card-title">تقرير الغياب</h3>
+                   <div id="msgBlock3" style="white-space: pre-wrap; background: var(--bg-hover); padding: 12px; border-radius: 8px; margin-bottom: 16px; color: var(--text-main); font-size: 0.95rem; border: 1px dashed var(--border-color);">*📄 تقرير غياب :* 
+
+*🔹القسم :*
+*🔹أمينة القسم:* 
+*🔹نائبة الأمينة القسم:*
+*🔹المادة:* 
+*🔹مساعد المادة:* 
+➖➖➖➖➖➖➖➖
+*▫️اليوم :* 
+*▫️التاريخ:* 
+*▫️رقم المحاضرة :* 
+➖➖➖➖➖➖➖➖
+*♦️اسماء الغائبين بغير عذر :*
+
+*♦️ الحاضرين أقل من الوقت المحسوب :* 
+
+➖➖➖➖➖➖➖➖➖➖➖➖
+*❗ لكل غياب خصم [ 2 ]  درجات*
+*❗الغياب 3 محاضرات يُدرج  في قائمة الإنذار*
+*❗الغياب 4 محاضرات يؤدي إلى الحرمان*
+`⚠️ نؤكد على الالتزام التام بالحضور وتحمّل المسؤولية الأكاديمية`
+📩 في حال وجود عذر:
+يُقدم إلى أمينة القسم
+@
+</div>
+                  <button class="card-btn" onclick="copyBoxData(this, 'msgBlock3')">
+                      <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: currentColor; margin-left: 5px;"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                      <span data-i18n="copy_text">نسخ النص</span>
+                      </button>
+                    </div>
+
+
+                    </div>
+                </div>
+
+                <div id="search-results-view" class="page-view">
+                    <div class="page-header">
+                        <h1 data-i18n="search_page_title">نتائج البحث 🔍</h1>
+                        <p id="searchStatusInfo">يتم عرض النتائج...</p>
+                    </div>
+                    <div id="resultsGridArea" class="cards-grid">
+                        </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="videoModal" class="custom-video-modal">
+        <div class="modal-content-box">
+            <span class="close-modal-btn">&times;</span>
+            <video id="modalVideoPlayer" controls muted playsinline>
+                <source src="" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديوهات.
+            </video>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="btnScrollUp" title="العودة للأعلى">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
